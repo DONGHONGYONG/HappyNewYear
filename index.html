@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>写给一二宝的零点 · 2027</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>写给一二宝的跨年信 · 2027</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#05091c;color:#ffe9bd;overflow:hidden}canvas{position:fixed;width:100%;height:100%;touch-action:manipulation}button{position:fixed;color:inherit;cursor:pointer;font:14px serif;letter-spacing:2px;border:1px solid #ffdfa866;border-radius:60px;background:#121426b0;padding:12px 22px}#go{bottom:8%;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 0 30px #ffc77929}#sound{top:3%;right:3%;padding:8px;font-size:12px}dialog{width:min(88vw,380px);padding:32px 26px;color:#592d32;border:5px double #bd895c;background:linear-gradient(150deg,#fff8e5,#f3d6bb);font:17px/2 serif}dialog::backdrop{background:#06051ebf}dialog button{position:static;color:#fff;background:#953c4d;display:block;margin:auto}</style>
 <canvas id=sky></canvas><button id=go>✦　开启这场烟花　♫</button><button hidden id=sound>音乐</button>
 <dialog id=letter>一二宝：<p>刚才那艘船开过去的时候，我偷偷许了个愿。</p><p>希望以后过年，我们能在同一扇窗前看烟花。你指给我看哪一朵最好看，我就趁机多看你几眼。</p><p>等烟花放完了，我们再一起去吃碗热腾腾的面。</p><p>新年快乐。我爱你。</p><button onclick="this.parentNode.close()">把信收好 ♡</button></dialog>
@@ -221,7 +221,7 @@ if(f>.85){g.globalAlpha=(f-.85)/.15;g.font='italic 33px Georgia,serif';g.textAli
  if(n>=69){g.save();g.translate(0,140*(1-smooth((n-69)/2)));couple(n);g.restore()}
  g.globalCompositeOperation='source-over'
  txt('·    2 0 2 7    ·    0 1    ·    0 1    ·',X,77,12,'#ffdc9e',.95)
- g.shadowColor='#08091d';g.shadowBlur=9;let titles=[[0,8,'写给一二宝的零点','今晚，把整片星空送给你。'],[8,16,'等一座城亮起来','再和你一起，等新年。'],[50,60,'一二宝，看河面','有一艘船，正为你而来。'],[60,70,'闭上眼睛，许个愿吧','我先替你许一个：岁岁平安。'],[70,76,'我还偷偷许了个愿','想和你一起看很多场日落，'],[76,82,'吃很多顿晚饭','也想把每个平凡的明天，都过成纪念日。']]
+ g.shadowColor='#08091d';g.shadowBlur=9;let titles=[[0,8,'写给一二宝的跨年信','今晚，把整片星空送给你。'],[8,16,'等一座城亮起来','再和你一起，等新年。'],[50,60,'一二宝，看河面','有一艘船，正为你而来。'],[60,70,'闭上眼睛，许个愿吧','我先替你许一个：岁岁平安。'],[70,76,'我还偷偷许了个愿','想和你一起看很多场日落，'],[76,82,'吃很多顿晚饭','也想把每个平凡的明天，都过成纪念日。']]
  for(let [a,b,title,sub] of titles)if(n>=a&&n<b){let f=a?fade(n,a,b,.8):smooth((b-n)/1.1);txt(title,X,279+10*(1-f),a?28:34,'#ffedcd',f);line(X-64,305,X+64,305,f*.55,.7);txt(sub,X,343,16,'#fff2db',f)}
  if(n>=82){txt('一二宝，元旦快乐',X,116,23,'#ffedca',smooth(n-82));if(n>89)txt('轻点三次爱心，拆开我的信',X,432,14,'#fff2db',smooth(n-89))}
  g.restore()
