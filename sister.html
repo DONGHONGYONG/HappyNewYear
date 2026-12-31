@@ -74,7 +74,7 @@ function poly(p,col){g.beginPath();for(let [x,y] of p)g.lineTo(x,y);g.closePath(
 function gradient(y,h,colors){let k=g.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>k.addColorStop(i/(colors.length-1),v));return k}
 const skyline=document.createElement('canvas'),b=skyline.getContext('2d')
 function init(){
- let kScale=mobilePaint?1:2;skyline.width=W*kScale;skyline.height=170*kScale;b.setTransform(kScale,0,0,kScale,0,0)
+ let kScale=mobilePaint&&W<600?3:2;skyline.width=W*kScale;skyline.height=170*kScale;b.setTransform(kScale,0,0,kScale,0,0)
  for(let layer=0;layer<3;layer++)for(let x=-5;x<W;){
  let w=8+R()*23,h=(15+R()**2*94)*(1-layer*.26),y=170-h
  b.fillStyle=['#383054','#211f40','#0b142c'][layer];b.fillRect(x,y,w,h);b.fillRect(x+w*.22,y-4,w*.59,5)
@@ -126,7 +126,7 @@ poly([[-115,-43],[115,-43],[122,-33],[-122,-33]],'#97574b')
 plank(-122,-35,244,9)
 for(let i of [-1,1]){
  g.save();g.translate(i*27,-38);let r=i<0?.91:.74;g.scale(r*i,r)
- let fur=i<0?'#e49857':'#eaded1',stripe=i<0?'#a95935':'#aa9a9b'
+ let fur=i<0?'#fffdf8':'#f49b48',stripe=i<0?'#d2caca':'#ac5425'
  g.lineCap='round'
  for(let j=0;j<2;j++){g.beginPath();g.moveTo(0,-8);g.bezierCurveTo(32,-3,50,-8,55,-20+5*S(n*1.6+i));g.lineWidth=j?9:12;g.strokeStyle=j?fur:'#331e29';g.stroke()}
  function oval(x,y,w,h,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,w,h,0,0,T);g.fill()}
@@ -225,6 +225,8 @@ if(f>.85){g.globalAlpha=(f-.85)/.15;g.font='29px "Noto Serif CJK SC",serif';g.te
 const music=document.getElementById('music'),go=document.getElementById('go'),sound=document.getElementById('sound'),letter=document.getElementById('letter')
 let scale,started=false,began=0,now=0,hits=0,hiddenAt=0,wasPlaying=false
 const stage=document.getElementById('stage'),vv=window.visualViewport
+let quality=0,slowFrames=0,samples=0
+const maxPixels=[2600000,1800000,1152000]
 let layoutWidth=0,landscape=null,viewKey='',drawScale=1
 function size(force=false){
  const zoom=vv&&Math.abs(vv.scale-1)>.02
@@ -244,7 +246,8 @@ function size(force=false){
   seed=127;init();taps=[]
  }
  scale=Math.min(w/W,h/800)
- const cw=mobilePaint?W:Math.max(1,Math.round(W*scale*density)),ch=mobilePaint?800:Math.max(1,Math.round(800*scale*density))
+ const ratio=mobilePaint?Math.min([1080,900,720][quality]/Math.min(W,800),Math.sqrt(maxPixels[quality]/(W*800)),Math.max(1,scale*(window.devicePixelRatio||1)),3200/Math.max(W,800)):scale*density
+ const cw=Math.max(1,Math.round(W*ratio)),ch=Math.max(1,Math.round(800*ratio))
  c.style.left=((w-W*scale)/2)+'px';c.style.top=((h-800*scale)/2)+'px'
  c.style.width=(W*scale)+'px';c.style.height=(800*scale)+'px'
  if(c.width!==cw)c.width=cw
@@ -280,6 +283,14 @@ c.onclick=e=>{
 let previousPaint=-100
 function draw(ms){
  if(mobilePaint&&ms-previousPaint<31&&ms>=previousPaint){requestAnimationFrame(draw);return}
+ if(mobilePaint&&quality<2&&started&&!document.hidden){
+  const dt=ms-previousPaint
+  if(dt>0&&dt<300){samples++;if(dt>55)slowFrames++}
+  if(samples>=45){
+   if(slowFrames>=25){quality++;viewKey=''}
+   samples=slowFrames=0
+  }
+ }
  previousPaint=ms
  let sec=ms/1000
  now=started?Math.max(0,sec-began):3-3*C(sec*.24)
@@ -288,7 +299,7 @@ function draw(ms){
  size()
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="source-over"
  g.clearRect(0,0,frameCanvas.width,frameCanvas.height);g.beginPath()
- if(!mobilePaint)g.setTransform(c.width/W,0,0,drawScale,0,0)
+ g.setTransform(c.width/W,0,0,drawScale,0,0)
  film(now)
  if(mobilePaint){
   output.putImageData(g.getImageData(0,0,c.width,c.height),0,0)
